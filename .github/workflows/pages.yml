@@ -1,0 +1,68 @@
+name: Publish homepage and shared vote count
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare homepage and refresh the public vote count
+        id: prepare
+        env:
+          FEEDBACK_URL: https://zhenhuan-liu-homepage.docile-lime-8158.chatgpt.site/api/feedback?visitorId=3c95e380-c12f-4d69-9c22-17e7f47757f7
+        shell: bash
+        run: |
+          mkdir _site
+          git archive HEAD -- . ':!.github' | tar -x -C _site
+
+          if curl --fail --silent --show-error --max-time 15 \
+            --header 'Accept: application/json' "$FEEDBACK_URL" \
+            --output "$RUNNER_TEMP/homepage-feedback.json" \
+            && python3 - "$RUNNER_TEMP/homepage-feedback.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          raw = json.loads(Path(sys.argv[1]).read_text())
+          totals = {name: raw[name] for name in ("likes", "dislikes")}
+          if any(type(value) is not int or not 0 <= value < 2**53 for value in totals.values()):
+              raise SystemExit("Invalid public vote totals")
+          Path("_site/feedback-count.json").write_text(json.dumps(totals) + "\n")
+          print("Published snapshot:", totals)
+          PY
+          then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            echo "::warning::Live votes could not be refreshed. Publishing the committed snapshot."
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Live votes could not be refreshed. Leaving the existing Pages deployment in place."
+          fi
+      - if: steps.prepare.outputs.deploy == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.prepare.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - if: steps.prepare.outputs.deploy == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
