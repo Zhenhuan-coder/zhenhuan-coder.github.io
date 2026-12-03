@@ -186,13 +186,38 @@
   const projected = () => outbox.reduce(applyVotes, totals);
   const saveOutbox = () => writeStorage('sessionStorage', outboxKey, outbox);
 
+  async function readJson(url, options) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 5000);
+    try {
+      const response = await fetch(url, { cache: 'no-store', signal: controller.signal, ...options });
+      if (!response.ok) throw new Error('Feedback request failed.');
+      return await response.json();
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
   async function request(url, options) {
-    const response = await fetch(url, { cache: 'no-store', ...options });
-    if (!response.ok) throw new Error('Feedback request failed.');
-    const data = await response.json();
+    const data = await readJson(url, options);
     if (!validTotals(data)) throw new Error('Invalid feedback totals.');
     return data;
   }
+
+  async function readPublishedCount() {
+    if (endpoint.origin === window.location.origin) return null;
+    try {
+      const published = await readJson(new URL('feedback-count.json', document.baseURI));
+      const fallback = { likes: published.likes, dislikes: published.dislikes, remaining: challenge };
+      if (!validTotals(fallback)) return null;
+      if (!ready) display(fallback);
+      return fallback;
+    } catch {
+      return null;
+    }
+  }
+
+  const publishedCount = readPublishedCount();
 
   async function sendOutbox() {
     while (outbox.length) {
@@ -238,7 +263,13 @@
       showNotice('');
     } catch {
       retryNeeded = true;
-      showNotice(ready ? 'Could not sync your votes yet.' : 'Could not load vote totals.', true);
+      if (ready) {
+        showNotice('Could not sync your votes yet.', true);
+      } else if (await publishedCount) {
+        showNotice('Showing the last synced total. Live voting is unavailable on this connection.', true);
+      } else {
+        showNotice('Could not load vote totals.', true);
+      }
     } finally {
       syncing = false;
     }
