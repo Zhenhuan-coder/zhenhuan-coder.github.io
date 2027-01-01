@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>相册手记 4.2｜微信朋友圈统计与本机报告 · MomentsLocal</title>
+  <meta name="description" content="用 Windows 整理自己的微信朋友圈，按时间查看发布、点赞和评论。下载相册手记 4.2，先试读 3 条，再生成可搜索的本机报告。">
+  <link rel="canonical" href="https://zhenhuan-coder.github.io/momentslocal.html">
+  <meta property="og:title" content="相册手记 4.2 · 回看自己的微信朋友圈">
+  <meta property="og:description" content="把微信个人相册整理成可以搜索、筛选和校对的本机报告。Windows 10 / 11 x64。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zhenhuan-coder.github.io/momentslocal.html">
+  <meta property="og:image" content="https://zhenhuan-coder.github.io/momentslocal-4.2.png">
+  <meta property="og:image:alt" content="相册手记的首次启动界面">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"相册手记","alternateName":"MomentsLocal","softwareVersion":"4.2","url":"https://zhenhuan-coder.github.io/momentslocal.html","operatingSystem":"Windows 10 / 11 x64","applicationCategory":"UtilitiesApplication","downloadUrl":"https://github.com/Zhenhuan-coder/MomentsLocal/releases/download/v4.2/MomentsLocal-4.2-Windows-x64.zip","inLanguage":"zh-Hans","screenshot":"https://zhenhuan-coder.github.io/momentslocal-4.2.png","description":"通过屏幕识别统计自己的微信朋友圈，生成本机报告。"}
+  </script>
+  <style>
+    body { line-height:1.8; }
+    .guide-head { display:flex; justify-content:space-between; align-items:center; padding-block:1.2rem; border-bottom:1px solid var(--line); gap:1rem; }
+    .guide-head a { font-weight:600; font-size:.95rem; }
+    h1 { font-size:clamp(2.6rem,7.5vw,4.6rem); letter-spacing:-.05em; margin:0; line-height:1.25; }
+    .tagline { margin:.6rem 0 1rem; font-weight:600; font-size:clamp(1.17rem,3vw,1.6rem); line-height:1.5; }
+    .moments-project { padding-block:clamp(2.5rem,6vw,5rem); }
+    .guide-part { padding-block:2rem; border-top:1px solid var(--line); display:grid; grid-template-columns:1fr minmax(0,2.6fr); gap:1rem; }
+    .guide-part h2 { font:700 1.4rem/1.5 system-ui,sans-serif; margin:0; letter-spacing:0; }
+    .guide-part p, ol { margin:0; }
+    ol { padding-left:1.55rem; }
+    li + li, .guide-part p + p { margin-top:.8rem; }
+    li::marker { color:var(--accent); font-weight:700; }
+    details { border-bottom:1px solid var(--line); padding:.85rem 0; }
+    details:first-child { padding-top:0; }
+    summary { cursor:pointer; font-weight:600; color:var(--accent); }
+    details p { padding-top:.65rem; }
+    code { font-family:Consolas,monospace; overflow-wrap:anywhere; background:var(--surface); }
+    .hash { display:block; font-size:.9rem; padding:.8rem; }
+    footer { border-top:1px solid var(--line); padding-block:1.4rem; color:var(--muted); font-size:.88rem; }
+    @media(max-width:45rem){ .guide-part { grid-template-columns:minmax(0,1fr); } }
+  </style>
+</head>
+<body>
+  <header class="wrapper guide-head"><a href="./#software">← Software</a><a href="https://github.com/Zhenhuan-coder/MomentsLocal">GitHub 项目 ↗</a></header>
+  <main class="wrapper">
+    <section class="moments-project" aria-labelledby="product">
+      <div>
+        <p class="moments-label" lang="en">MomentsLocal &nbsp; / &nbsp; 4.2</p>
+        <h1 id="product">相册手记</h1>
+        <p class="tagline">哪一年发得最多？哪条朋友圈最热闹？</p>
+        <p>把自己微信个人相册里可见的动态整理成一份本机报告。按时间筛选、按赞评排序，或用记得的几个字搜回一条旧动态。</p>
+        <div class="moments-links"><a class="moments-download" href="https://github.com/Zhenhuan-coder/MomentsLocal/releases/download/v4.2/MomentsLocal-4.2-Windows-x64.zip">下载 Windows 版 ZIP <span aria-hidden="true">↓</span></a><a href="#start">第一次使用</a></div>
+        <p class="moments-note">Windows 10 / 11 x64　·　约 264 KB　·　解压运行</p>
+      </div>
+      <a href="momentslocal-4.2.png" class="moments-preview"><img src="momentslocal-4.2.png" width="652" height="596" alt="点开查看相册手记 4.2 首次启动界面，右侧有试读 3 条按钮"></a>
+    </section>
+    <section class="guide-part" id="start">
+      <h2>先试读 3 条</h2>
+      <ol>
+        <li>解压 <code>MomentsLocal-4.2-Windows-x64.zip</code>，打开 <code>MomentsLocal-4.2.exe</code>。使用简体中文、浅色模式、默认字号的电脑微信，确认 Windows 已安装简体中文 OCR，建议使用 .NET Framework 4.8。</li>
+        <li>把微信里自己的个人相册窗口最大化，露出「相册」标题和几条完整动态。点「试读 3 条」，在 5 秒内切回相册。</li>
+        <li>扫描会控制鼠标。保持相册无遮挡，勿移动鼠标、切换窗口或锁屏。按住 <strong>F8</strong> 可暂停。</li>
+        <li>打开「试读报告」，对照原文核对日期和赞评。确认正常后点「全新扫描」。需要详细说明时按 <strong>F1</strong>。</li>
+      </ol>
+    </section>
+    <section class="guide-part">
+      <h2>数据保存在本机</h2>
+      <div>
+        <p>程序识别屏幕中可见的内容，无需向它提供微信密码。请只扫描自己的相册。<strong>文字摘要默认开启</strong>，如不想保留配文，请在每次扫描前取消勾选。关闭后，之前保存的文字仍会保留。</p>
+        <p>共用电脑时请使用独立的 Windows 账户。分享软件请转发本页，保管好自己的报告、日志和导出文件。报告中的筛选不会从文件中移除原始记录。</p>
+      </div>
+    </section>
+    <section class="guide-part">
+      <h2>常见问题</h2>
+      <div>
+        <details><summary>中途暂停后，如何继续？</summary><p>回到同一微信账号的相册，点「继续上次」。如果一条动态反复卡住，可手动把下一条未读动态完整放在首位，点「从当前位置续扫」。请单独核对被跳过的动态。</p></details>
+        <details><summary>为什么有些赞评缺失？</summary><p>屏幕缩放、微信版本、遮挡和加载速度都可能影响结果。可用「只补缺失赞评」重读已收录条目的缺项。整条漏读的动态需要另行核对。重要数据请以原始动态为准。</p></details>
+        <details><summary>下载后找不到程序，或系统提示风险怎么办？</summary><p>在 <a href="https://github.com/Zhenhuan-coder/MomentsLocal/releases/tag/v4.2">GitHub 发行页</a>选择 <code>MomentsLocal-4.2-Windows-x64.zip</code>，避开自动生成的 Source code 压缩包。程序未做数字签名。请核对来源，保留系统安全防护。</p><p>在 ZIP 所在文件夹打开 PowerShell，运行 <code>Get-FileHash .\MomentsLocal-4.2-Windows-x64.zip -Algorithm SHA256</code>，对比下方校验值。</p><code class="hash">9d1524b3244a5ef21891889e7fa2264e7fa90e5909c44240b0e170ed771b55e1</code></details>
+        <details><summary>如何反馈问题？</summary><p>在 <a href="https://github.com/Zhenhuan-coder/MomentsLocal/issues">GitHub Issues</a> 写明软件版本、微信版本、显示缩放和错误代码。请勿上传个人报告、日志或未打码的截图。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrapper">相册手记为独立开发的非官方工具，与微信、腾讯无隶属关系。</footer>
+</body>
+</html>
